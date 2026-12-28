@@ -1,0 +1,2 @@
+# Ayah-Generator
+[RU]
