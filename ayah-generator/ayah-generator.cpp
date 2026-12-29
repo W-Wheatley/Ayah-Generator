@@ -55,7 +55,7 @@ int main() {
         std::cout.flush();
         
         
-        if (no_repeat == randomm())  { // Проверяем что случайный аят не повторяется подряд
+        if (no_repeat != randomm())  { // Проверяем что случайный аят не повторяется подряд
             // Выводим аяты в терминал:
             int random_ayah = randomm();
 
