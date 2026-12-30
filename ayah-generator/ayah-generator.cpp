@@ -20,11 +20,10 @@ void typeText(string text, int delay2) { // данная функция выво
     }
 }
 
-int randomm() {
+int randomm() { // Генератор случайных чисел
     std::random_device rd;
     std::mt19937 gen(rd());
 
-    // Диапазон [0, 100] включительно для целых чисел
     std::uniform_int_distribution<int> dist(0, 5);
 
     int random_num = dist(gen);
@@ -32,7 +31,7 @@ int randomm() {
 };
 
 
-struct Ayah {  // Здесь мы создаем структуру: арабский текст, перевод, номер суры и аята, название суры
+struct Ayah {  // Здесь мы создаем структуру: текст аята, номер суры и аята, название суры
     string text;
     int surahNumber;
     int ayahNumber;
@@ -47,18 +46,17 @@ int main() {
     int no_repeat;
     int delay = 35;
     cout << "\033[38;2;66;245;132m"; // меняем цвет вывода строк
+    std::cout << "\033[1 q" << std::flush; // включение мигающего курсора
         
     while (true) {
-            
         // Очистка экрана и возврат курсора в начало
         std::cout << "\033[2J\033[1;1H"; 
+        
         std::cout.flush();
+        int random_ayah = randomm(); // Получаем случайный номер аята
         
-        
-        if (no_repeat != randomm())  { // Проверяем что случайный аят не повторяется подряд
+        if (no_repeat != random_ayah)  { // Проверяем что случайный аят не повторяется подряд
             // Выводим аяты в терминал:
-            int random_ayah = randomm();
-
             this_thread::sleep_for(chrono::seconds(1));
 
             typeText('"'+ayahs[random_ayah].text+'"', delay);
@@ -70,7 +68,7 @@ int main() {
 
             no_repeat = random_ayah; // записываем текущий номер аята. (Нужно для следующей проверки на повторение)
 
-            this_thread::sleep_for(chrono::seconds(10));
+            this_thread::sleep_for(chrono::seconds(7));
             cout << endl; 
         }
         else {
