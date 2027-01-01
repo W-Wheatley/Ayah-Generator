@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iterator>
 #include <string> 
 #include <thread>
 #include <chrono>
@@ -8,7 +9,9 @@
 #include <random>
 using namespace std;
 
-
+//создаем генератор
+std::random_device rd;
+std::mt19937 gen(rd());
 
 void typeText(string text, int delay2) { // данная функция выводит строки с "эффектом печатной машинки". Принимаются на вход сам текст и задержка в мс
     for  (int i = 0; i < text.length(); i++) {
@@ -20,16 +23,6 @@ void typeText(string text, int delay2) { // данная функция выво
     }
 }
 
-int randomm() { // Генератор случайных чисел
-    std::random_device rd;
-    std::mt19937 gen(rd());
-
-    std::uniform_int_distribution<int> dist(0, 19);
-
-    int random_num = dist(gen);
-    return random_num;
-};
-
 
 struct Ayah {  // Здесь мы создаем структуру: текст аята, номер суры и аята, название суры
     string text;
@@ -39,6 +32,14 @@ struct Ayah {  // Здесь мы создаем структуру: текст 
 };
 
 extern Ayah ayahs[20];
+
+int randomm() { // Генератор случайных чисел
+    std::uniform_int_distribution<int> dist(0, size(ayahs)-1);
+
+    int random_num = dist(gen);
+    return random_num;
+};
+
 
 int main() {
     setlocale(LC_ALL, "");
