@@ -24,7 +24,7 @@ int randomm() { // Генератор случайных чисел
     std::random_device rd;
     std::mt19937 gen(rd());
 
-    std::uniform_int_distribution<int> dist(0, 5);
+    std::uniform_int_distribution<int> dist(0, 19);
 
     int random_num = dist(gen);
     return random_num;
@@ -43,7 +43,7 @@ extern Ayah ayahs[20];
 int main() {
     setlocale(LC_ALL, "");
 
-    int no_repeat;
+    int no_repeat = -1;
     int delay = 35;
     cout << "\033[38;2;66;245;132m"; // меняем цвет вывода строк
     std::cout << "\033[1 q" << std::flush; // включение мигающего курсора
